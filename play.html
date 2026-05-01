@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+
+<title>Арена · Meme Throne · LEVELS</title>
+<meta name="description" content="Купи NFT за 20 TON — отдай голос за свой мем-проект. Турнир Meme Throne." />
+<meta name="robots" content="noindex" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/styles.css?v=3" />
+<link rel="stylesheet" href="/play.css?v=3" />
+</head>
+<body class="play-body">
+
+<div class="bg-aura" aria-hidden="true">
+  <div class="aura-glow aura-blue"></div>
+  <div class="aura-glow aura-red"></div>
+  <div class="aura-grain"></div>
+</div>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="/" aria-label="Meme Throne">
+      <span class="brand-levels">LEVELS</span>
+      <span class="brand-divider" aria-hidden="true">·</span>
+      <span class="brand-meme">MEME</span><span class="brand-throne">THRONE</span>
+    </a>
+    <nav class="nav">
+      <a href="/play" class="nav-stats nav-play" aria-current="page"><span class="live-dot"></span>Арена</a>
+      <a href="/#bracket">Сетка</a>
+      <a href="/stats">Статистика</a>
+      <a href="/#rewards">Призы</a>
+    </nav>
+    <div class="header-meta">
+      <button class="btn btn-primary btn-sm wallet-btn" data-wallet>
+        <span class="wallet-dot"></span>
+        <span data-wallet-label>Подключить кошелёк</span>
+      </button>
+      <button class="nav-toggle" data-nav-toggle aria-label="Меню" aria-expanded="false" aria-controls="m-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<aside class="mobile-nav" id="m-nav" data-mobile-nav aria-hidden="true">
+  <nav>
+    <a href="/play" data-mlink><span class="mn-n">01</span><span>Арена 🐸</span></a>
+    <a href="/#bracket" data-mlink><span class="mn-n">02</span><span>Сетка</span></a>
+    <a href="/stats" data-mlink><span class="mn-n">03</span><span>Статистика</span></a>
+    <a href="/#rewards" data-mlink><span class="mn-n">04</span><span>Призы</span></a>
+  </nav>
+</aside>
+
+<main class="play-main" id="main">
+  <div class="container">
+
+    <!-- ═══ TOP BAR — buyer card + NFT economics ═══ -->
+    <header class="arena-top">
+      <div class="player-card glass">
+        <span class="pc-avatar" aria-hidden="true">🐸</span>
+        <div class="pc-meta">
+          <span class="pc-label">Покупатель</span>
+          <span class="pc-name" data-nickname>—</span>
+        </div>
+        <button class="pc-rename" data-rename aria-label="Переименовать">✎</button>
+      </div>
+
+      <div class="econ glass">
+        <div class="econ-stat">
+          <span class="econ-l">NFT куплено</span>
+          <span class="econ-v" data-my-nft>0</span>
+        </div>
+        <span class="econ-divider"></span>
+        <div class="econ-stat">
+          <span class="econ-l">Потрачено TON</span>
+          <span class="econ-v" data-my-spent>0</span>
+        </div>
+        <span class="econ-divider"></span>
+        <div class="econ-stat">
+          <span class="econ-l">Цена голоса</span>
+          <span class="econ-v"><strong>20</strong> TON</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ═══ Active matches arena ═══ -->
+    <section class="arena-section">
+      <header class="arena-head">
+        <span class="arena-kicker"><span class="live-dot"></span>Голосование</span>
+        <h1 class="arena-title">Активные <em>матчи</em></h1>
+        <p class="arena-lede">
+          Купи NFT за <strong>20 TON</strong> — выбери проект-фаворит. После закрытия матча
+          токен победителя выкупается на рынке и распределяется поровну между всеми покупателями
+          NFT этого матча. <strong>Никто не уходит с пустыми руками</strong> — кроме финала, где
+          токен чемпиона сжигается навсегда.
+        </p>
+      </header>
+
+      <div class="match-arena" data-match-arena>
+        <p class="ma-empty">Загружаю матчи…</p>
+      </div>
+    </section>
+
+    <!-- ═══ Leaderboard — top buyers ═══ -->
+    <section class="leaderboard-section">
+      <header class="lb-head">
+        <span class="lb-kicker">Топ покупателей</span>
+        <h2 class="lb-h">Whales of the Throne</h2>
+        <p class="lb-p">Кто больше всех купил NFT за всё время турнира.</p>
+      </header>
+      <ol class="lb-list glass" data-leaderboard>
+        <li class="lb-empty">Пока никто не купил NFT</li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<!-- Toast for purchase feedback -->
+<div class="toast" data-toast aria-live="polite"></div>
+
+<!-- Buy modal — confirms team + price before tx -->
+<div class="modal" data-modal aria-hidden="true">
+  <div class="modal-card glass">
+    <header class="modal-head">
+      <span class="modal-stage" data-modal-stage>—</span>
+      <button class="modal-close" data-modal-close aria-label="Закрыть">✕</button>
+    </header>
+    <h3 class="modal-h">Купить NFT за <strong>20 TON</strong></h3>
+    <p class="modal-p">Голос пойдёт проекту:</p>
+    <div class="modal-team" data-modal-team>—</div>
+    <p class="modal-warn" data-modal-warn>
+      ⚠ Локальный режим: TON Connect не подключён. Покупка будет
+      записана в БД без on-chain транзакции (для отладки UX).
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-modal-cancel>Отмена</button>
+      <button class="btn btn-primary" data-modal-confirm>
+        Подтвердить покупку
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="/play.js?v=3" defer></script>
+</body>
+</html>

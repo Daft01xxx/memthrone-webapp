@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex,nofollow" />
+
+<title>Admin · Meme Throne</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<link rel="stylesheet" href="/app.css?v=70" />
+<link rel="stylesheet" href="/admin.css?v=5" />
+</head>
+<body class="admin-body">
+
+<!-- Animated background — same as main app -->
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-blob bg-blob-blue"></div>
+  <div class="bg-blob bg-blob-red"></div>
+  <div class="bg-blob bg-blob-green"></div>
+  <div class="bg-stars"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="app-header">
+  <a class="brand-stack" href="/">
+    <span class="brand-meme">MEME</span>
+    <span class="brand-throne">THRONE</span>
+    <span class="brand-by">admin · LEVELS</span>
+  </a>
+  <div class="hdr-tools">
+    <a class="btn btn-ghost btn-sm" href="/stats">Stats →</a>
+    <a class="btn btn-ghost btn-sm" href="/">← На сайт</a>
+    <span class="admin-tag">ADMIN</span>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="container admin-container">
+
+    <!-- ════ Page intro ════ -->
+    <header class="tab-head">
+      <span class="tab-kicker"><span class="kicker-dot"></span>Админ-панель</span>
+      <h1 class="sticker-h">Управление турниром</h1>
+      <p class="tab-p">
+        Слева — список токенов (комьюнити). Справа — 7 матчей сетки.
+        Назначай токены на слоты, ставь статус и победителя. Изменения
+        сохраняются на сервере и видны на /stats и главной за 8 секунд.
+      </p>
+    </header>
+
+    <!-- ════ Two-column layout ════ -->
+    <div class="admin-grid">
+
+      <!-- ═══ Left: Tokens roster ═══ -->
+      <aside class="tokens-panel glass">
+        <header class="tp-head">
+          <h2>🎟 Токены</h2>
+          <span class="tp-count" data-tokens-count>0</span>
+        </header>
+
+        <form class="tp-add" data-add-token>
+          <div class="tp-add-row">
+            <input type="text"
+                   name="emoji"
+                   placeholder="🐸"
+                   maxlength="2"
+                   class="tp-emoji"
+                   autocomplete="off" />
+            <input type="text"
+                   name="name"
+                   placeholder="Название (напр. PEPE)"
+                   maxlength="32"
+                   class="tp-name"
+                   autocomplete="off"
+                   required />
+          </div>
+          <div class="tp-add-row">
+            <select name="league" class="tp-league">
+              <option value="bronze">🥉 Bronze</option>
+              <option value="silver">🥈 Silver</option>
+              <option value="gold">🏆 Gold</option>
+            </select>
+            <button type="submit" class="btn btn-primary tp-add-btn">Добавить</button>
+          </div>
+        </form>
+
+        <div class="tp-list" data-tokens-list>
+          <p class="tp-empty">Пока ни одного токена. Добавь первый ↑</p>
+        </div>
+      </aside>
+
+      <!-- ═══ Right: Matches grid ═══ -->
+      <section class="matches-panel">
+        <header class="mp-head">
+          <h2>🏆 Сетка турнира</h2>
+          <button class="btn btn-ghost btn-sm" data-refresh>↻ Обновить</button>
+        </header>
+
+        <div class="matches-grid" data-matches-grid>
+          <p class="mp-empty">Загрузка матчей…</p>
+        </div>
+
+        <!-- Champion section -->
+        <div class="champion-row glass">
+          <div class="cr-info">
+            <span class="cr-label">🏆 Чемпион турнира</span>
+            <span class="cr-hint">Назначается автоматически когда финал завершён.</span>
+          </div>
+          <form class="cr-form" data-champion-form>
+            <input type="text" name="champion" data-champion-input placeholder="—"
+                   class="cr-input" autocomplete="off" maxlength="32" />
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<div class="toast" data-toast aria-live="polite"></div>
+
+<!-- ════ Token assign modal ════ -->
+<div class="modal" data-assign-modal aria-hidden="true">
+  <div class="modal-card glass">
+    <header class="modal-head">
+      <span data-am-stage>—</span>
+      <button class="modal-close" data-am-close aria-label="Закрыть">✕</button>
+    </header>
+    <h3 class="modal-h">Выбери токен для слота</h3>
+    <p class="modal-p" data-am-slot>—</p>
+    <div class="am-tokens" data-am-tokens>
+      <p class="empty-state">Сначала добавь токены слева</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-am-cancel>Отмена</button>
+      <button class="btn btn-primary" data-am-clear>Очистить слот</button>
+    </div>
+  </div>
+</div>
+
+<script src="/admin.js?v=2" defer></script>
+</body>
+</html>

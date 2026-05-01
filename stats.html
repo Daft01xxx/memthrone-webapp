@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<meta name="color-scheme" content="dark" />
+<title>Сетка · Meme Throne · LEVELS</title>
+<meta name="description" content="Live-сетка турнира Meme Throne — победители продвигаются в Silver и Gold." />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/app.css?v=85" />
+<link rel="stylesheet" href="/stats.css?v=85" />
+
+<script>window.MT_API_BASE = 'https://app.devpool.online';</script>
+</head>
+<body class="app-body stats-body">
+
+<svg class="icon-sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 4h12v3.2a4.4 4.4 0 0 1-4.4 4.4h-.3l.4 2.8H15v2H9v-2h1.3l.4-2.8h-.3A4.4 4.4 0 0 1 6 7.2V4ZM3 5h2v3.1a3 3 0 0 1-2 2.8V5Zm16 0h2v5.9a3 3 0 0 1-2-2.8V5ZM8 18h8v3H8v-3Z"/></symbol>
+    <symbol id="i-bracket" viewBox="0 0 24 24"><path d="M3 5h6v3H6v8h3v3H3Zm12 0h6v14h-6v-3h3V8h-3Zm-3 4h2v6h-2Z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><path d="M12 10.3a5.4 5.4 0 1 1 0 10.8 5.4 5.4 0 0 1 0-10.8Zm0 2.1-1 2-2.1.3 1.5 1.5-.4 2.1 2-1 2 1-.4-2.1 1.5-1.5-2.1-.3-1-2Z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14 6 8 12l6 6 1.4-1.4L10.8 12l4.6-4.6Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="app-header stats-header">
+  <a class="stats-back" href="/" aria-label="Назад">
+    <svg><use href="#i-back"/></svg>
+  </a>
+  <a class="brand-stack" href="/" aria-label="Meme Throne">
+    <span class="brand-meme">MEME</span>
+    <span class="brand-throne">THRONE</span>
+  </a>
+  <a class="wallet-btn stats-wallet-btn" href="/?#profile">Wallet</a>
+</header>
+
+<main class="app-main stats-main" id="main">
+
+  <section class="stats-hero">
+    <p class="stats-live"><span class="live-dot"></span> Live · обновление каждые 12 сек</p>
+    <h1 class="stats-title">Сетка турнира</h1>
+    <p class="stats-sub">Bronze → Silver → Gold. Победитель раунда продвигается со своим логотипом в следующий раунд.</p>
+  </section>
+
+  <section class="stats-summary" aria-label="Tournament summary">
+    <article class="sum-card">
+      <span class="sum-label">Активных матчей</span>
+      <strong class="sum-value" data-active>—</strong>
+    </article>
+    <article class="sum-card">
+      <span class="sum-label">NFT куплено</span>
+      <strong class="sum-value" data-sold>—</strong>
+    </article>
+    <article class="sum-card">
+      <span class="sum-label">TON в банке</span>
+      <strong class="sum-value" data-volume>—</strong>
+    </article>
+    <article class="sum-card is-champion">
+      <span class="sum-label">Чемпион</span>
+      <strong class="sum-value" data-champion>—</strong>
+    </article>
+  </section>
+
+  <!-- BRACKET — 4 columns: QF / SF / Final / Champion -->
+  <section class="bracket-board" aria-label="Турнирная сетка">
+    <header class="bracket-cols">
+      <div class="bracket-col-h tier-bronze">
+        <span class="bracket-col-tag">Bronze</span>
+        <strong>1/4 финала</strong>
+        <small>4 матча · 8 токенов</small>
+      </div>
+      <div class="bracket-col-h tier-silver">
+        <span class="bracket-col-tag">Silver</span>
+        <strong>Полуфинал</strong>
+        <small>2 матча · 4 токена</small>
+      </div>
+      <div class="bracket-col-h tier-gold">
+        <span class="bracket-col-tag">Gold</span>
+        <strong>Финал</strong>
+        <small>1 матч · 2 токена</small>
+      </div>
+      <div class="bracket-col-h tier-champ">
+        <span class="bracket-col-tag">★</span>
+        <strong>Чемпион</strong>
+        <small>1 победитель</small>
+      </div>
+    </header>
+
+    <div class="bracket-grid" data-bracket-grid>
+      <!-- QF column (4 matches) -->
+      <div class="bracket-col col-qf">
+        <article class="b-match" data-match="q1"></article>
+        <article class="b-match" data-match="q2"></article>
+        <article class="b-match" data-match="q3"></article>
+        <article class="b-match" data-match="q4"></article>
+      </div>
+      <!-- SF column (2 matches) -->
+      <div class="bracket-col col-sf">
+        <article class="b-match is-sf" data-match="s1"></article>
+        <article class="b-match is-sf" data-match="s2"></article>
+      </div>
+      <!-- Final column (1 match) -->
+      <div class="bracket-col col-f">
+        <article class="b-match is-final" data-match="f"></article>
+      </div>
+      <!-- Champion column -->
+      <div class="bracket-col col-champ">
+        <article class="b-champion" data-champion-card>
+          <div class="b-champ-medal">
+            <svg viewBox="0 0 24 24"><use href="#i-medal"/></svg>
+          </div>
+          <strong data-champion-name>—</strong>
+          <small>Турнир в процессе</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-rules">
+    <article>
+      <strong>1.</strong>
+      <p>Каждый матч идёт до 40 проданных NFT. Команда с большинством голосов выходит в следующий раунд со своим логотипом.</p>
+    </article>
+    <article>
+      <strong>2.</strong>
+      <p>Bronze → 4 четвертьфинала. Победители попадают в 2 полуфинала Silver. Победители Silver встречаются в финале Gold.</p>
+    </article>
+    <article>
+      <strong>3.</strong>
+      <p>Когда финал Gold завершён, чемпион запускает выкуп токена для держателей NFT, и стартует новый цикл.</p>
+    </article>
+  </section>
+
+</main>
+
+<footer class="stats-footer">
+  <span>memthrone.online · live tournament</span>
+  <a href="/">Open mini-app →</a>
+</footer>
+
+<script src="/stats.js?v=85" defer></script>
+</body>
+</html>

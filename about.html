@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#050505" />
+<meta name="color-scheme" content="dark" />
+
+<title>О проекте · Meme Throne · LEVELS</title>
+<meta name="description" content="Meme Throne — турнир мем-комьюнити на TON, где NFT превращается в голос, а чемпион запускает выкуп токена." />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/app.css?v=70" />
+<style>
+  .about-body { padding: max(12px, env(safe-area-inset-top)) 0 80px; }
+  .about-main { width: min(1120px, calc(100% - 24px)); margin: 0 auto; }
+  .about-hero {
+    min-height: calc(100dvh - 132px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    gap: clamp(32px, 6vw, 88px);
+    align-items: center;
+  }
+  .about-photo {
+    position: relative;
+    margin: 0;
+  }
+  .about-photo img {
+    width: 100%;
+    max-height: 650px;
+    object-fit: cover;
+    object-position: center;
+    mix-blend-mode: screen;
+    mask-image: radial-gradient(ellipse 86% 72% at 52% 45%, #000 52%, transparent 84%);
+  }
+  .about-manifesto {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding-top: clamp(40px, 7vw, 88px);
+  }
+  .about-manifesto article {
+    padding: var(--space-5);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: rgba(246, 239, 225, 0.055);
+  }
+  .about-manifesto span {
+    display: block;
+    margin-bottom: var(--space-4);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .about-manifesto h2 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .about-manifesto p { margin: 0; color: var(--color-muted); }
+  .about-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  .stats-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: rgba(246, 239, 225, 0.055);
+  }
+  .stats-nav a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 999px;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .stats-nav a:hover { color: var(--color-ink); }
+  @media (max-width: 900px) {
+    .about-hero, .about-manifesto { grid-template-columns: 1fr; }
+    .about-photo { order: -1; }
+  }
+  @media (max-width: 640px) {
+    .about-body { padding-top: max(8px, env(safe-area-inset-top)); }
+    .about-main { width: calc(100% - 18px); }
+    .about-hero { gap: var(--space-3); min-height: auto; padding-top: 0; }
+    .about-photo img { max-height: 280px; }
+    .about-hero .display-title { font-size: clamp(38px, 11.4vw, 50px); line-height: 0.9; }
+    .about-hero .lead-copy {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+    .about-actions { display: grid; grid-template-columns: 1fr; gap: var(--space-2); margin-top: var(--space-4); }
+    .about-manifesto { gap: var(--space-3); padding-top: var(--space-5); }
+    .about-manifesto article { padding: var(--space-4); border-radius: 22px; }
+    .about-manifesto h2 { font-size: 30px; }
+    .about-manifesto p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      font-size: 13px;
+    }
+    .stats-nav { display: none; }
+  }
+</style>
+</head>
+<body class="about-body">
+<header class="app-header">
+  <a class="brand-stack" href="/" aria-label="Meme Throne">
+    <span class="brand-meme">MEME</span>
+    <span class="brand-throne">THRONE</span>
+  </a>
+  <nav class="stats-nav" aria-label="About navigation">
+    <a href="/">Mini-app</a>
+    <a href="/stats">Stats</a>
+  </nav>
+</header>
+
+<main class="about-main">
+  <section class="about-hero">
+    <div>
+      <p class="page-kicker">Tournament thesis</p>
+      <h1 class="display-title">Мемы должны соревноваться как команды, а не как баннеры.</h1>
+      <p class="lead-copy">
+        Meme Throne превращает покупку NFT в понятный голос за комьюнити. Сетка делает драму видимой, Getgems даёт вход, а live-статистика показывает, кто реально двигается к трону.
+      </p>
+      <div class="about-actions">
+        <a class="shop-primary" href="/">Открыть mini-app</a>
+        <a class="shop-secondary" href="/stats">Смотреть статистику</a>
+      </div>
+    </div>
+    <figure class="about-photo">
+      <img src="/assets/brand/memethrone-plush.jpg" alt="Meme Throne plush brand artifact" loading="eager" decoding="async" />
+    </figure>
+  </section>
+
+  <section class="about-manifesto" aria-label="Product principles">
+    <article>
+      <span>01 · Vote</span>
+      <h2>NFT — это действие.</h2>
+      <p>Покупка не просто коллекционный жест. Она сразу превращается в голос, который меняет турнирную сетку.</p>
+    </article>
+    <article>
+      <span>02 · Bracket</span>
+      <h2>Сетка создаёт историю.</h2>
+      <p>Bronze, Silver и Gold дают комьюнити понятную траекторию: кто проходит, кто вылетает, кто забирает финал.</p>
+    </article>
+    <article>
+      <span>03 · Trust</span>
+      <h2>Статус виден всем.</h2>
+      <p>Live API, on-chain проверка и отдельная статистика убирают серую зону между покупкой, голосом и результатом.</p>
+    </article>
+  </section>
+</main>
+</body>
+</html>
