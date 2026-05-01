@@ -4,15 +4,16 @@
  * ================================================================= */
 
 :root {
-  --tier-bronze: #CD7F32;
-  --tier-silver: #C0C9D0;
-  --tier-gold:   #FFD60A;
-  --tier-champ:  #FF6F61;
+  /* Tier colors replaced with blue gradient */
+  --tier-bronze: #0055B3;
+  --tier-silver: #5AB8FF;
+  --tier-gold:   #0A84FF;
+  --tier-champ:  #7DD3FF;
 }
 
 body.stats-body {
   background: #050505 !important;
-  color: #f4f4f0 !important;
+  color: #ffffff !important;
   min-height: 100vh;
   padding-bottom: 80px;
 }
@@ -34,14 +35,14 @@ body.stats-body {
   border-radius: 50%;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.10);
-  color: #f4f4f0;
+  color: #ffffff;
 }
 .stats-back svg { width: 20px; height: 20px; fill: currentColor; }
 .stats-back:hover { background: rgba(255,255,255,0.12); }
 .stats-wallet-btn {
   display: inline-flex; align-items: center;
   padding: 8px 16px;
-  background: linear-gradient(180deg, #f4f4f0, #d8d8d2);
+  background: linear-gradient(180deg, #ffffff, #e0e0e0);
   color: #050505 !important;
   border-radius: 999px;
   font-size: 12px; font-weight: 800;
@@ -69,18 +70,18 @@ body.stats-body {
   display: inline-flex; align-items: center; gap: 8px;
   margin: 0;
   padding: 5px 14px;
-  background: rgba(48, 209, 88, 0.10);
-  border: 1px solid rgba(48, 209, 88, 0.32);
+  background: rgba(10, 132, 255, 0.10);
+  border: 1px solid rgba(10, 132, 255, 0.32);
   border-radius: 999px;
   font-size: 11px; font-weight: 700;
   letter-spacing: 0.10em; text-transform: uppercase;
-  color: #6FE585;
+  color: #5AB8FF;
 }
 .live-dot {
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: #30D158;
-  box-shadow: 0 0 12px rgba(48, 209, 88, 0.65);
+  background: #0A84FF;
+  box-shadow: 0 0 12px rgba(10, 132, 255, 0.65);
   animation: pulse 1.6s ease-in-out infinite;
 }
 @keyframes pulse {
@@ -93,7 +94,7 @@ body.stats-body {
   font-size: clamp(36px, 7vw, 56px);
   letter-spacing: 0.005em;
   line-height: 1;
-  color: #f4f4f0;
+  color: #ffffff;
   text-shadow:
     0 3px 0 #1a1a1c,
     0 6px 0 rgba(0,0,0,0.55),
@@ -142,7 +143,7 @@ body.stats-body {
   font-size: 28px; font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.022em;
-  color: #f4f4f0;
+  color: #ffffff;
 }
 .sum-card.is-champion .sum-value { color: var(--tier-gold); }
 
@@ -186,7 +187,7 @@ body.stats-body {
 .bracket-col-h strong {
   font-size: 16px;
   letter-spacing: -0.014em;
-  color: #f4f4f0;
+  color: #ffffff;
 }
 .bracket-col-h small {
   font-size: 11px;
@@ -225,10 +226,10 @@ body.stats-body {
   min-height: 102px;
 }
 .b-match.is-active {
-  border-color: rgba(48, 209, 88, 0.40);
+  border-color: rgba(10, 132, 255, 0.40);
   box-shadow:
     inset 0 1px 0 rgba(255,255,255,0.10),
-    0 6px 18px rgba(48, 209, 88, 0.18);
+    0 6px 18px rgba(10, 132, 255, 0.18);
 }
 .b-match.is-done {
   background: linear-gradient(180deg, rgba(28,28,30,0.62), rgba(8,8,10,0.55));
@@ -255,7 +256,7 @@ body.stats-body {
   font-size: 9px;
 }
 .b-match-meta .b-tag-status.is-active {
-  color: #30D158;
+  color: #0A84FF;
   background: rgba(48,209,88,0.15);
 }
 .b-match-meta .b-tag-status.is-done {
@@ -278,8 +279,8 @@ body.stats-body {
   transition: background 200ms ease-out;
 }
 .b-team.is-winner {
-  background: rgba(48, 209, 88, 0.16);
-  border: 1px solid rgba(48, 209, 88, 0.45);
+  background: rgba(10, 132, 255, 0.16);
+  border: 1px solid rgba(10, 132, 255, 0.45);
 }
 .b-team.is-loser {
   opacity: 0.42;
@@ -302,7 +303,7 @@ body.stats-body {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: -0.012em;
-  color: #f4f4f0;
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -318,7 +319,7 @@ body.stats-body {
   color: rgba(255,255,255,0.55);
   font-weight: 600;
 }
-.b-team.is-winner .b-team-votes { color: #6FE585; }
+.b-team.is-winner .b-team-votes { color: #5AB8FF; }
 
 .b-match-divider {
   position: relative;
@@ -450,8 +451,12 @@ body.stats-body {
   border-top: 1px solid rgba(255,255,255,0.06);
 }
 .stats-footer a { color: var(--tier-gold); }
-.stats-footer a:hover { color: #FFE166; }
+.stats-footer a:hover { color: #5AB8FF; }
 
 
-/* Hide bottom nav from main app */
-body.stats-body .app-bnav { display: none !important; }
+/* Show bottom nav on stats page - ensure persistent visibility */
+body.stats-body .app-bnav { 
+  display: grid !important;
+  position: fixed !important;
+  z-index: 40 !important;
+}

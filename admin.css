@@ -18,9 +18,9 @@
   font-size: 9px;
   letter-spacing: 0.18em;
   font-weight: 800;
-  color: var(--pepe-red);
-  background: rgba(212, 63, 63, 0.18);
-  border: 1px solid rgba(212, 63, 63, 0.4);
+  color: #0A84FF;
+  background: rgba(10, 132, 255, 0.18);
+  border: 1px solid rgba(10, 132, 255, 0.4);
   padding: 4px 8px;
   border-radius: 6px;
   text-transform: uppercase;
@@ -53,7 +53,7 @@
 /* v63 admin monochrome override */
 .admin-body {
   background: #050505 !important;
-  color: #f7f7f2 !important;
+  color: #ffffff !important;
   font-family: var(--font-body) !important;
 }
 
@@ -73,7 +73,7 @@
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
     #0b0b0b !important;
-  color: #f7f7f2 !important;
+  color: #ffffff !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.055),
     0 18px 44px rgba(0, 0, 0, 0.34) !important;
@@ -83,7 +83,7 @@
 .admin-body button,
 .admin-body .btn {
   border: 0 !important;
-  background: #f7f7f2 !important;
+  background: #ffffff !important;
   color: #050505 !important;
   box-shadow: none !important;
   font-family: var(--font-display) !important;
@@ -263,14 +263,14 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(212, 63, 63, 0.12);
-  border: 1px solid rgba(212, 63, 63, 0.3);
-  color: var(--pepe-red);
+  background: rgba(10, 132, 255, 0.12);
+  border: 1px solid rgba(10, 132, 255, 0.3);
+  color: #0A84FF;
   cursor: pointer;
   font-size: 12px;
   transition: all 200ms;
 }
-.tp-token-del:hover { background: var(--pepe-red); color: #fff; transform: rotate(90deg); }
+.tp-token-del:hover { background: #0A84FF; color: #fff; transform: rotate(90deg); }
 
 
 /* ════ MATCHES PANEL (right) ════ */
@@ -635,6 +635,6 @@
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
     #0b0b0b !important;
-  color: #f7f7f2 !important;
+  color: #ffffff !important;
   box-shadow: none !important;
 }

@@ -26,8 +26,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(46, 204, 113, 0.12);
-  border: 1px solid rgba(46, 204, 113, 0.3);
+  background: rgba(10, 132, 255, 0.12);
+  border: 1px solid rgba(10, 132, 255, 0.3);
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -113,9 +113,9 @@
   animation: pulse-red 2s infinite;
 }
 .wallet-btn.is-connected .wallet-dot {
-  background: #2ECC71;
+  background: #0A84FF;
   animation: none;
-  box-shadow: 0 0 6px rgba(46, 204, 113, 0.6);
+  box-shadow: 0 0 6px rgba(10, 132, 255, 0.6);
 }
 
 /* ════════ ARENA ════════ */
@@ -207,7 +207,7 @@
 }
 .ma-stage { color: var(--blue); font-weight: 700; }
 .ma-card.is-final .ma-stage { color: var(--gold); }
-.ma-status { color: #2ECC71; }
+.ma-status { color: #0A84FF; }
 
 /* Vote split bar */
 .ma-bar {
@@ -228,7 +228,7 @@
 .ma-bar-b {
   position: absolute;
   inset: 0 0 0 auto;
-  background: linear-gradient(270deg, var(--red), rgba(255, 59, 48, 0.7));
+  background: linear-gradient(270deg, var(--red), rgba(90, 184, 255, 0.7));
   width: 50%;
   transition: width var(--dur-slow) var(--ease-inout);
 }
@@ -305,7 +305,7 @@
 .ma-team.team-b .ma-buy {
   background: var(--red);
   color: #fff;
-  box-shadow: 0 8px 24px -6px rgba(255, 59, 48, 0.4);
+  box-shadow: 0 8px 24px -6px rgba(90, 184, 255, 0.4);
 }
 .ma-team.team-b .ma-buy:hover {
   background: var(--red-deep);
@@ -532,9 +532,9 @@
   transform: translateX(-50%) translateY(8px);
   z-index: 300;
   padding: 12px 20px;
-  background: rgba(46, 204, 113, 0.18);
-  border: 1px solid rgba(46, 204, 113, 0.45);
-  color: #2ECC71;
+  background: rgba(10, 132, 255, 0.18);
+  border: 1px solid rgba(10, 132, 255, 0.45);
+  color: #0A84FF;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.14em;
@@ -548,8 +548,8 @@
 }
 .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.is-err {
-  background: rgba(255, 59, 48, 0.18);
-  border-color: rgba(255, 59, 48, 0.45);
+  background: rgba(90, 184, 255, 0.18);
+  border-color: rgba(90, 184, 255, 0.45);
   color: var(--red);
 }
 
